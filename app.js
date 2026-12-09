@@ -261,40 +261,10 @@ lineupPreview.addEventListener('cancel', (event) => {
 
 const appPreview = document.querySelector('#app-preview');
 const openAppPreview = document.querySelector('#open-app-preview');
-const appPreviewVideo = appPreview.querySelector('video');
-const appPreviewPlay = appPreview.querySelector('#app-preview-play');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function playAppPreview() {
-  appPreviewPlay.hidden = true;
-  appPreviewVideo.play().catch(() => {
-    appPreviewPlay.hidden = false;
-  });
-}
-
 openAppPreview.hidden = false;
-openAppPreview.addEventListener('click', () => {
-  appPreview.showModal();
-  appPreviewVideo.currentTime = 0;
-  appPreviewPlay.textContent = 'Play video';
-  appPreviewPlay.hidden = !reducedMotion.matches;
-  if (!reducedMotion.matches) playAppPreview();
-});
+openAppPreview.addEventListener('click', () => appPreview.showModal());
 
-appPreviewPlay.addEventListener('click', () => {
-  appPreviewVideo.currentTime = 0;
-  playAppPreview();
-});
-
-appPreviewVideo.addEventListener('ended', () => {
-  appPreviewPlay.textContent = 'Replay';
-  appPreviewPlay.hidden = false;
-});
-
-appPreview.addEventListener('close', () => {
-  appPreviewVideo.pause();
-});
-
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const testimonialTrack = document.querySelector('#testimonial-track');
 const testimonialControls = document.querySelector('.testimonial-controls');
 const testimonialPlayback = document.querySelector('#testimonial-playback');
