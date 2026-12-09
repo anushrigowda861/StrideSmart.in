@@ -9,6 +9,43 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
   <style>
+    .lineup-audience {
+      width: 100%;
+      padding: clamp(1rem, 3vw, 2rem);
+      border-radius: 12px;
+      background: #f1f6f8;
+      color: var(--ink);
+    }
+    .lineup-audience h2 { max-width: 24ch; font-size: clamp(1.65rem, 4vw, 3rem); }
+    .lineup-audience-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+      padding: 0;
+      list-style: none;
+    }
+    .lineup-audience-cards li { padding: 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .lineup-audience h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); }
+    .lineup-audience-cards p { margin: .55rem 0 0; color: var(--muted); line-height: 1.55; }
+    .lineup-audience-need { padding-top: .55rem; border-top: 1px solid var(--line); }
+    .lineup-audience-need strong { display: block; color: var(--ink); }
+    .lineup-maya {
+      display: grid;
+      grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 1rem clamp(1rem, 4vw, 2.5rem);
+      padding: clamp(1rem, 3vw, 1.7rem);
+      border-radius: 12px;
+      background: var(--dark);
+      color: #f4f8fa;
+    }
+    .lineup-maya .eyebrow { color: var(--orange); }
+    .lineup-maya p:last-child { margin: 0; line-height: 1.6; }
+    .lineup-maya .lineup-maya-profile { margin-top: .35rem; color: #c3d0dc; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .lineup-audience-cards, .lineup-maya { grid-template-columns: minmax(0, 1fr); }
+    }
     .lineup-preview .lineup-turnaround { width: 100%; }
     .lineup-commute {
       width: 100%;
@@ -313,6 +350,35 @@
           <p>Pair both boots with the StrideSpark app over Bluetooth. Use your phone to adjust each boot’s heat and check its battery level.</p>
         </div>
         <details><summary>Design details</summary><p>The boot concept combines targeted heating, an insulated upper, and EVA cushioning. A wireless charging mat and power generated while walking are being explored.</p></details>
+      </section>
+      <section class="lineup-audience" aria-labelledby="lineup-audience-title">
+        <p class="eyebrow">Who it’s for</p>
+        <h2 id="lineup-audience-title">For people who spend real time outside.</h2>
+        <ul class="lineup-audience-cards">
+          <li>
+            <h3>Transit commuters</h3>
+            <p>Wait outside for the bus, then step into a heated vehicle.</p>
+            <p class="lineup-audience-need"><strong>Needs</strong> A quick way to lower or turn off the heat.</p>
+          </li>
+          <li>
+            <h3>Outdoor workers</h3>
+            <p>Spend several hours outside, often far from a charger.</p>
+            <p class="lineup-audience-need"><strong>Needs</strong> Warmth that lasts through a shift and a clear battery indicator.</p>
+          </li>
+          <li>
+            <h3>Newcomers to Canada</h3>
+            <p>Walk to work, school or the shops while getting used to winter.</p>
+            <p class="lineup-audience-need"><strong>Needs</strong> Comfortable boots with simple heat settings.</p>
+          </li>
+        </ul>
+        <aside class="lineup-maya" aria-labelledby="lineup-maya-title">
+          <div>
+            <p class="eyebrow">Example scenario</p>
+            <h3 id="lineup-maya-title">Meet Maya</h3>
+            <p class="lineup-maya-profile">29, Toronto, first Canadian winter</p>
+          </div>
+          <p>Maya takes the bus to work and spends about 30 minutes walking and waiting outdoors each way. Her toes get cold at the stop, then her feet get warm and sweaty at the office. She wants a button to turn the heat up outside and off inside, and enough battery for both commutes on one charge.</p>
+        </aside>
       </section>
     </div>
   </dialog>
