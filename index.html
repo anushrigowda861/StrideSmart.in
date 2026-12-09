@@ -9,6 +9,12 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
   <style>
+    .lineup-commute {
+      margin-top: clamp(2rem, 6vw, 4.5rem);
+      padding: clamp(1rem, 3.5vw, 3rem);
+      border-radius: 16px;
+      color: var(--ink);
+    }
     .lineup-turnaround { position: relative; align-self: center; max-width: 100%; }
     .lineup-turnaround-stage { display: none; }
 
@@ -127,6 +133,19 @@
             <div class="card-copy"><p class="eyebrow">Trail</p><h3>Summit Pro</h3><p>A rugged high-top with a deep-lug sole and brushed-metal lace hooks.</p><fieldset class="lineup-colours" hidden><legend>Colour: <span></span></legend><div class="lineup-colour-grid"></div></fieldset><button type="button" class="text-link" data-preview hidden>Buy options <span aria-hidden="true">↗</span></button></div>
           </article>
         </div>
+        <section class="design split lineup-commute" id="design" aria-labelledby="design-title">
+          <img class="commute" src="./commute.webp" width="1100" height="734" loading="lazy" alt="Commuter waiting near a snow-covered Toronto bus stop">
+          <div>
+            <p class="eyebrow">The boot design</p>
+            <h2 id="design-title">Built for the winter commute.</h2>
+            <p class="intro">Turn up the warmth while you wait for the bus, then lower it when you step inside.</p>
+            <div class="bluetooth-feature">
+              <h3>Bluetooth control</h3>
+              <p>Pair both boots with the StrideSpark app over Bluetooth. Use your phone to adjust each boot’s heat and check its battery level.</p>
+            </div>
+            <details><summary>Design details</summary><p>The boot concept combines targeted heating, an insulated upper, and EVA cushioning. A wireless charging mat and power generated while walking are being explored.</p></details>
+          </div>
+        </section>
       </div>
     </section>
     <section class="section" aria-labelledby="boot-map-title">
@@ -149,20 +168,7 @@
         </figure>
       </div>
     </section>
-    <section class="design section" id="design" aria-labelledby="design-title">
-      <div class="shell split">
-        <img class="commute" src="./commute.webp" width="1100" height="734" loading="lazy" alt="Commuter waiting near a snow-covered Toronto bus stop">
-        <div>
-          <p class="eyebrow">The boot design</p>
-          <h2 id="design-title">Built for the winter commute.</h2>
-          <p class="intro">Turn up the warmth while you wait for the bus, then lower it when you step inside.</p>
-          <div class="bluetooth-feature">
-            <h3>Bluetooth control</h3>
-            <p>Pair both boots with the StrideSpark app over Bluetooth. Use your phone to adjust each boot’s heat and check its battery level.</p>
-          </div>
-          <details><summary>Design details</summary><p>The boot concept combines targeted heating, an insulated upper, and EVA cushioning. A wireless charging mat and power generated while walking are being explored.</p></details>
-        </div>
-      </div>
+    <section class="design section" aria-label="Boot benefits">
       <dl class="shell design-features" aria-label="Benefits of the StrideSpark boot concept">
         <div>
           <dt><span class="design-feature-icon phone-icon" aria-hidden="true"></span>Comfort for each foot</dt>
