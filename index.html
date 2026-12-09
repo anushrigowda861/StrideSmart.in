@@ -9,6 +9,49 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
   <style>
+    .proposed-features {
+      background: var(--dark);
+      color: #f2f7fa;
+    }
+    .proposed-features .eyebrow { color: var(--orange); }
+    .proposed-features h2 { max-width: 22ch; }
+    .proposed-features-intro {
+      max-width: 65ch;
+      margin-block: .9rem 1.75rem;
+      color: #c7d5e0;
+      line-height: 1.6;
+    }
+    .proposed-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.8rem, 2vw, 1.3rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .proposed-features-grid li {
+      padding: clamp(1rem, 2vw, 1.5rem);
+      border: 1px solid #30465c;
+      border-radius: 12px;
+      background: #17283a;
+    }
+    .proposed-features-grid li::before {
+      content: "";
+      display: block;
+      width: 1.75rem;
+      height: 3px;
+      margin-bottom: .8rem;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+    .proposed-features-grid h3 { margin-top: 0; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .proposed-features-grid p { margin: .6rem 0 0; color: #d0dfeb; line-height: 1.6; }
+    @media (max-width: 850px) {
+      .proposed-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .proposed-features-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .lineup-audience {
       width: 100%;
       padding: clamp(1rem, 3vw, 2rem);
@@ -204,41 +247,50 @@
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="boot-map-title">
-      <div class="shell boot-callouts">
-        <h2 id="boot-map-title">Summit Pro feature map</h2>
-        <figure class="boot-map">
-          <div class="boot-map-photo">
-            <img src="./summit.webp" width="768" height="512" alt="Summit Pro concept boot with four markers for the cuff battery, heat button, heated insole, and winter sole." loading="lazy">
-            <span class="boot-pin pin-battery" aria-hidden="true">1</span>
-            <span class="boot-pin pin-button" aria-hidden="true">2</span>
-            <span class="boot-pin pin-insole" aria-hidden="true">3</span>
-            <span class="boot-pin pin-sole" aria-hidden="true">4</span>
-          </div>
-          <ol class="boot-map-labels">
-            <li><strong>Removable cuff battery</strong><span>Proposed near the cuff for access and wired charging.</span></li>
-            <li><strong>On-boot heat button</strong><span>Quick heat adjustment when your phone is in your pocket.</span></li>
-            <li><strong>Heated insole</strong><span>A flexible heating layer under the forefoot, with EVA cushioning beneath it.</span></li>
-            <li><strong>Deep-lug winter sole</strong><span>A pronounced tread pattern designed for winter terrain.</span></li>
-          </ol>
-        </figure>
+    <section class="section proposed-features" id="proposed-features" aria-labelledby="proposed-features-title">
+      <div class="shell">
+        <p class="eyebrow">Proposed features</p>
+        <h2 id="proposed-features-title">One boot, built around heat you control.</h2>
+        <p class="proposed-features-intro">These features are part of the StrideSpark concept. Warmth, battery life and waterproofing need to be verified with physical prototypes.</p>
+        <ul class="proposed-features-grid">
+          <li>
+            <h3>Adjustable heat</h3>
+            <p>Turn up the warmth outside and lower it indoors. The concept pairs a glove-friendly boot button with finer control in the app.</p>
+          </li>
+          <li>
+            <h3>Lightweight construction</h3>
+            <p>We’re exploring a textile upper, reinforcement in high-wear areas, and synthetic insulation to keep the boot lighter for everyday walks.</p>
+          </li>
+          <li>
+            <h3>Targeted toe warmth</h3>
+            <p>A flexible heating layer under the forefoot concentrates warmth where toes get cold, with cushioning beneath it.</p>
+          </li>
+          <li>
+            <h3>Wireless charging dock</h3>
+            <p>The proposed dock charges both boots when you set them down. A drip tray catches melting snow.</p>
+          </li>
+          <li>
+            <h3>Battery and heat at a glance</h3>
+            <p>See the heat setting and remaining charge for each boot in the app. Adjust each foot independently.</p>
+          </li>
+          <li>
+            <h3>Built for snow and slush</h3>
+            <p>The design combines a waterproof membrane, an insulated lining and a deep-tread outsole. We’ll test how they perform together in winter conditions.</p>
+          </li>
+          <li>
+            <h3>Eco mode for longer outings</h3>
+            <p>A lower-power setting is designed to stretch battery life. The goal is up to 10 hours of heat in Eco mode, pending prototype testing.</p>
+          </li>
+          <li>
+            <h3>Energy from walking</h3>
+            <p>A proposed heel mechanism would recover a small amount of energy as you walk. The app concept shows steps and energy generated.</p>
+          </li>
+          <li>
+            <h3>Moisture management</h3>
+            <p>A small fan and vent are being explored to move humid air out when you go from cold streets to heated indoor spaces.</p>
+          </li>
+        </ul>
       </div>
-    </section>
-    <section class="design section" aria-label="Boot benefits">
-      <dl class="shell design-features" aria-label="Benefits of the StrideSpark boot concept">
-        <div>
-          <dt><span class="design-feature-icon phone-icon" aria-hidden="true"></span>Comfort for each foot</dt>
-          <dd>If one foot gets colder on your walk, you can raise the heat for that boot alone. Once you’re on the bus or back indoors, you can lower the warmth from your phone without taking your boots off.</dd>
-        </div>
-        <div>
-          <dt><span class="design-feature-icon battery-icon" aria-hidden="true"></span>Know when to recharge</dt>
-          <dd>See how much charge each boot has before heading out for a commute, errands, or a winter walk. If one boot is low, you can recharge it ahead of time so both boots are ready when you leave.</dd>
-        </div>
-        <div>
-          <dt><span class="design-feature-icon heat-icon" aria-hidden="true"></span>Warmer toes on cold days</dt>
-          <dd>Heat is concentrated near your toes, where you may feel the cold first while waiting for a bus or standing on the sidelines. The on-boot button lets you turn up the warmth with your phone still in your pocket.</dd>
-        </div>
-      </dl>
     </section>
     <section class="section app-section" id="app" aria-labelledby="app-title">
       <div class="shell split app-layout">
