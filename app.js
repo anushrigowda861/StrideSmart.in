@@ -59,6 +59,27 @@ const cartDialog = document.querySelector('#cart');
 const cartItems = document.querySelector('#cart-items');
 const cartSummary = document.querySelector('#cart-summary');
 const cart = [];
+const currency = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', currencyDisplay: 'code' });
+const christmasDiscount = 20;
+const cartPrice = document.querySelector('#cart-price');
+let selectedPrice = 0;
+
+function formatPrice(cents) {
+  return currency.format(cents / 100);
+}
+
+function discountedPrice(cents) {
+  return Math.round(cents * (100 - christmasDiscount) / 100);
+}
+
+function showProductPrice(container, cents) {
+  const sale = document.createElement('strong');
+  const regular = document.createElement('s');
+  sale.textContent = formatPrice(discountedPrice(cents));
+  regular.textContent = formatPrice(cents);
+  regular.setAttribute('aria-label', `Regular price ${regular.textContent}`);
+  container.replaceChildren(sale, regular);
+}
 openCart.hidden = false;
 
 function renderCart() {
@@ -69,12 +90,20 @@ function renderCart() {
     ? 'Your cart is empty.'
     : `${count} ${count === 1 ? 'pair' : 'pairs'} in your demo cart.`;
 
+  if (cartPrice) {
+    const regular = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    const subtotal = cart.reduce((total, item) => total + discountedPrice(item.price) * item.quantity, 0);
+    cartPrice.hidden = count === 0 || regular === 0;
+    cartPrice.textContent = `Demo subtotal ${formatPrice(subtotal)} · Christmas savings ${formatPrice(regular - subtotal)}`;
+  }
+
   cartItems.replaceChildren();
   cart.forEach((item, index) => {
     const row = document.createElement('li');
     const info = document.createElement('span');
     const remove = document.createElement('button');
     info.textContent = `${item.style} · ${item.size} · ${item.colour} · Qty ${item.quantity}`;
+    if (item.price) info.textContent += ` · ${formatPrice(discountedPrice(item.price) * item.quantity)}`;
     remove.type = 'button';
     remove.className = 'text-link';
     remove.textContent = 'Remove';
@@ -102,7 +131,7 @@ buyForm.addEventListener('submit', (event) => {
   if (existing) {
     existing.quantity += quantity;
   } else {
-    cart.push({ style, size, colour, quantity });
+    cart.push({ style, size, colour, quantity, price: selectedPrice });
   }
   renderCart();
   buyFeedback.textContent = `Added ${quantity} ${quantity === 1 ? 'pair' : 'pairs'} to your demo cart.`;
@@ -162,8 +191,19 @@ cards.forEach((card, index) => {
     selected.textContent = event.target.value;
   });
 
+  const regularPrice = Number(card.dataset.price) || 0;
+  if (regularPrice) {
+    const cardPrice = document.createElement('p');
+    cardPrice.className = 'offer-price';
+    showProductPrice(cardPrice, regularPrice);
+    picker.before(cardPrice);
+  }
+
   button.hidden = false;
   button.addEventListener('click', () => {
+    selectedPrice = regularPrice;
+    const previewPrice = dialog.querySelector('#preview-price');
+    if (regularPrice && previewPrice) showProductPrice(previewPrice, regularPrice);
     activeLineupColourPicker = picker;
     const image = card.querySelector('img');
     previewImage.src = image.src;
