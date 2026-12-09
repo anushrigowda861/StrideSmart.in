@@ -117,7 +117,8 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(.85rem, 2.5vw, 1.5rem);
-      margin-block: 1.25rem;
+      max-width: min(54rem, calc(86dvh + 1.5rem));
+      margin: 1.25rem auto;
     }
     .commute-story figure {
       display: block;
@@ -133,8 +134,7 @@
       aspect-ratio: 820 / 850;
       border: 0;
       border-radius: 0;
-      object-fit: cover;
-      object-position: center;
+      object-fit: contain;
     }
     .commute-story figcaption { padding: .85rem 1rem 1rem; color: var(--ink); font-size: .95rem; }
     .commute-story figcaption strong, .commute-story figcaption span { display: block; }
@@ -183,12 +183,9 @@
       padding: .35rem 0;
       background: #101c2b;
     }
-    .lineup-preview .commute-story img { height: clamp(8rem, 36dvh, 23rem); aspect-ratio: auto; }
     .lineup-preview[open] .commute-story img { animation: none; }
-    .lineup-preview .commute-story img.commute { object-position: center 42%; }
     @media (max-width: 640px) {
       .lineup-preview .commute-story { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-      .lineup-preview .commute-story img { height: min(29dvh, 14rem); }
       .commute-story figcaption { padding: .6rem; font-size: .875rem; }
       .lineup-preview-actions .button { padding: .52rem .65rem; font-size: .85rem; }
     }
