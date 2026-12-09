@@ -238,6 +238,43 @@
         transform: perspective(800px) translateZ(105px) rotateX(-4deg) scale(1.06);
       }
     }
+    .feedback-section {
+      background: #111c2d;
+      color: #f2f7fa;
+      text-align: center;
+    }
+    .feedback-section .shell { max-width: 76rem; }
+    .feedback-section p { color: #c7d5e0; }
+    .feedback-intro { max-width: 64ch; margin: 1rem auto 1.5rem; }
+    .feedback-form { display: flex; align-items: end; gap: .8rem; text-align: left; }
+    .feedback-field { flex: 1; min-width: 0; }
+    .feedback-field label { display: block; margin-bottom: .45rem; }
+    .feedback-field textarea {
+      display: block;
+      width: 100%;
+      min-height: 6rem;
+      padding: .85rem 1rem;
+      border: 1px solid #566d83;
+      border-radius: 1rem;
+      background: #17283d;
+      color: #f2f7fa;
+      font: inherit;
+      resize: vertical;
+    }
+    .feedback-field textarea::placeholder { color: #adbed0; }
+    .feedback-form .button {
+      flex: none;
+      border: 0;
+      border-radius: 999px;
+      background: #ff8f45;
+      color: #18130f;
+    }
+    .feedback-note, .feedback-status { margin: .8rem 0 0; font-size: .95rem; }
+    .feedback-status:empty { display: none; }
+    .testimonial-grid figure[data-visitor-feedback] { overflow-wrap: anywhere; }
+    @media (max-width: 580px) {
+      .feedback-form { flex-direction: column; align-items: stretch; }
+    }
   </style>
 </head>
 <body id="top">
@@ -439,7 +476,7 @@
     <section class="section testimonials" aria-labelledby="testimonials-title">
       <div class="shell">
         <h2 id="testimonials-title">Warmth for different winter routines.</h2>
-        <p class="intro">Example testimonials for the StrideSpark concept.</p>
+        <p class="intro">Example testimonials for the StrideSpark concept and feedback you add below.</p>
         <div class="testimonial-grid" id="testimonial-track" role="group" aria-label="Testimonial cards" tabindex="0">
           <figure>
             <blockquote>“While I'm waiting for the bus I turn the heat up in the app, and once I'm on board I turn it down again. My feet stay comfortable the whole way to work.”</blockquote>
@@ -471,6 +508,22 @@
           <button class="button primary" type="button" id="testimonial-playback" aria-controls="testimonial-track">Pause</button>
           <button class="button testimonial-arrow" type="button" data-testimonial-step="1" aria-controls="testimonial-track" aria-label="Next testimonial">→</button>
         </div>
+      </div>
+    </section>
+    <section class="section feedback-section" id="feedback" aria-labelledby="feedback-title">
+      <div class="shell">
+        <h2 id="feedback-title">Help shape StrideSmart.</h2>
+        <p class="feedback-intro">Tell us how you keep your feet warm now and what you’d want from a heated boot.</p>
+        <form class="feedback-form" id="testimonial-feedback-form" aria-describedby="feedback-note" hidden>
+          <div class="feedback-field">
+            <label for="winter-feedback">Your feedback</label>
+            <textarea id="winter-feedback" maxlength="500" required placeholder="On cold mornings, I’d want…"></textarea>
+          </div>
+          <button class="button primary" type="submit">Add feedback</button>
+        </form>
+        <p class="feedback-note" id="feedback-note">Your feedback appears in the testimonials above and is saved in this browser.</p>
+        <p class="feedback-status" id="feedback-status" role="status"></p>
+        <noscript><p>Enable JavaScript to add feedback.</p></noscript>
       </div>
     </section>
     <section class="section shell faq" aria-labelledby="faq-title">
@@ -685,6 +738,65 @@
       }
       winterShoes.querySelector('h2').focus({ preventScroll: true });
       winterShoes.scrollIntoView({ block: 'start' });
+    });
+    const feedbackForm = document.querySelector('#testimonial-feedback-form');
+    const feedbackInput = document.querySelector('#winter-feedback');
+    const feedbackStatus = document.querySelector('#feedback-status');
+    const feedbackTrack = document.querySelector('#testimonial-track');
+    const feedbackStorageKey = 'stridespark-visitor-feedback-v1';
+    let savedFeedback = [];
+
+    function makeFeedbackCard(message) {
+      const card = document.createElement('figure');
+      const quote = document.createElement('blockquote');
+      const caption = document.createElement('figcaption');
+      card.dataset.visitorFeedback = '';
+      quote.textContent = `“${message}”`;
+      caption.textContent = 'Your feedback';
+      card.append(quote, caption);
+      return card;
+    }
+
+    try {
+      const storedFeedback = JSON.parse(localStorage.getItem(feedbackStorageKey));
+      if (Array.isArray(storedFeedback)) {
+        savedFeedback = storedFeedback.filter(message => (
+          typeof message === 'string' && message.trim() && message.length <= feedbackInput.maxLength
+        ));
+      }
+    } catch {
+      // The form still works for this visit if local storage is unavailable.
+    }
+
+    feedbackTrack.prepend(...savedFeedback.map(makeFeedbackCard));
+    feedbackForm.hidden = false;
+
+    feedbackInput.addEventListener('input', () => {
+      feedbackInput.setCustomValidity('');
+    });
+
+    feedbackForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const message = feedbackInput.value.trim();
+      if (!message) {
+        feedbackInput.setCustomValidity('Enter your feedback before submitting.');
+        feedbackInput.reportValidity();
+        return;
+      }
+
+      feedbackTrack.prepend(makeFeedbackCard(message));
+      savedFeedback.unshift(message);
+      try {
+        localStorage.setItem(feedbackStorageKey, JSON.stringify(savedFeedback));
+        feedbackStatus.textContent = 'Feedback added and saved in this browser.';
+      } catch {
+        feedbackStatus.textContent = 'Feedback added for this visit.';
+      }
+
+      feedbackForm.reset();
+      if (typeof stopTestimonials === 'function') stopTestimonials();
+      feedbackTrack.scrollTo({ left: 0, behavior: 'instant' });
+      feedbackTrack.focus();
     });
   </script>
 </body>
