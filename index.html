@@ -9,6 +9,21 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
   <style>
+    #product-dialog #preview-image { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+    .product-about { margin: .9rem 0 1.15rem; }
+    .product-about h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+    .product-about p { margin: .35rem 0 0; }
+    .product-best-for strong { color: var(--ink); }
+    .product-details { margin-top: 1.1rem; border-top: 1px solid var(--line); }
+    .product-details details { margin: 0; border-bottom: 1px solid var(--line); }
+    .product-details summary { padding-block: .75rem; }
+    .product-schematic { width: 100%; height: auto; border-radius: 8px; }
+    .product-feature-list dt { margin-top: .75rem; font-weight: 700; }
+    .product-feature-list dd { margin: .2rem 0 0; color: var(--muted); line-height: 1.55; }
+    .product-review-list { display: grid; gap: .65rem; margin-block: .75rem; }
+    .product-review-list figure { margin: 0; padding: .75rem; border-radius: 8px; background: #f1f6f8; }
+    .product-review-list blockquote { margin: 0; line-height: 1.5; }
+    .product-review-list figcaption { margin-top: .35rem; color: var(--muted); font-size: .85rem; }
     .proposed-features {
       background: var(--dark);
       color: #f2f7fa;
@@ -228,19 +243,43 @@
         </div>
         <p class="sr-only" id="filter-status" role="status"></p>
         <div class="products">
-          <article data-category="city" data-colour="Espresso" data-alternate-colours="Black,Cognac" data-upper="Leather" data-closure="Slip-on with elastic side panels" data-sole="Sculpted winter sole">
+          <article data-category="city" data-colour="Espresso" data-alternate-colours="Black,Cognac" data-upper="Leather" data-closure="Slip-on with elastic side panels" data-sole="Sculpted winter sole"
+            data-use="Everyday commutes and quick trips"
+            data-about="A clean leather Chelsea silhouette with elastic side panels for easy slip-on wear. The streamlined winter sole suits the walk between home, transit and the office."
+            data-review-one="“I’d pick the Chelsea for mornings when I’m rushing to catch the bus. I like being able to slip it on and adjust the warmth at the stop.”"
+            data-review-one-author="Transit commuter"
+            data-review-two="“The clean shape works with what I wear to the office. I’d keep the heat low once I step inside.”"
+            data-review-two-author="Office commuter">
             <img src="./chelsea.webp" width="768" height="512" loading="lazy" alt="Espresso leather Chelsea winter boot concept">
             <div class="card-copy"><p class="eyebrow">City</p><h3>City Chelsea</h3><p>A sleek leather slip-on for winter commutes and everyday wear.</p><fieldset class="lineup-colours" hidden><legend>Colour: <span></span></legend><div class="lineup-colour-grid"></div></fieldset><button type="button" class="text-link" data-preview hidden>Buy options <span aria-hidden="true">↗</span></button></div>
           </article>
-          <article data-category="snow" data-colour="Ivory" data-alternate-colours="Sand,Charcoal" data-upper="Quilted textile with plush collar" data-closure="Lace-up" data-sole="Deep-tread snow sole">
+          <article data-category="snow" data-colour="Ivory" data-alternate-colours="Sand,Charcoal" data-upper="Quilted textile with plush collar" data-closure="Lace-up" data-sole="Deep-tread snow sole"
+            data-use="Snowy neighbourhood walks and weekend errands"
+            data-about="A quilted lace-up with a plush collar and a deep-tread snow sole. It pairs a softer look with a substantial sole for snowy sidewalks and everyday outings."
+            data-review-one="“I’d choose this for snowy weekend errands. The plush collar is what caught my eye, and I’d turn up the heat while waiting outside.”"
+            data-review-one-author="Weekend walker"
+            data-review-two="“I’d check the battery before a long walk, then set the boots on the dock when I get home.”"
+            data-review-two-author="Neighbourhood walker">
             <img src="./alpine.webp" width="768" height="512" loading="lazy" alt="Ivory quilted snow boot concept with a plush collar">
             <div class="card-copy"><p class="eyebrow">Snow</p><h3>Alpine Luxe</h3><p>A quilted snow boot with a plush collar and a substantial winter sole.</p><fieldset class="lineup-colours" hidden><legend>Colour: <span></span></legend><div class="lineup-colour-grid"></div></fieldset><button type="button" class="text-link" data-preview hidden>Buy options <span aria-hidden="true">↗</span></button></div>
           </article>
-          <article data-category="city" data-colour="Cognac" data-alternate-colours="Espresso,Black" data-upper="Leather with padded collar" data-closure="Lace-up" data-sole="Streamlined winter sole">
+          <article data-category="city" data-colour="Cognac" data-alternate-colours="Espresso,Black" data-upper="Leather with padded collar" data-closure="Lace-up" data-sole="Streamlined winter sole"
+            data-use="Office days and city walks"
+            data-about="A cognac leather lace-up with a padded collar and a streamlined winter sole. It’s designed for days that take you from a chilly sidewalk to a warm office or café."
+            data-review-one="“I’d wear these to work. I like the cognac finish, and I could lower the heat when I get to my desk.”"
+            data-review-one-author="City commuter"
+            data-review-two="“For an evening walk after work, I’d check the charge on each boot before leaving and warm up the foot that feels colder.”"
+            data-review-two-author="Evening walker">
             <img src="./metro.webp" width="768" height="512" loading="lazy" alt="Cognac leather lace-up boot concept with a padded cuff">
             <div class="card-copy"><p class="eyebrow">City</p><h3>Metro Insulated</h3><p>A refined lace-up with a padded collar for everyday winter outings.</p><fieldset class="lineup-colours" hidden><legend>Colour: <span></span></legend><div class="lineup-colour-grid"></div></fieldset><button type="button" class="text-link" data-preview hidden>Buy options <span aria-hidden="true">↗</span></button></div>
           </article>
-          <article data-category="trail" data-colour="Charcoal" data-alternate-colours="Black,Navy" data-upper="Matte nubuck" data-closure="Lace-up with metal hooks" data-sole="Deep-lug winter sole">
+          <article data-category="trail" data-colour="Charcoal" data-alternate-colours="Black,Navy" data-upper="Matte nubuck" data-closure="Lace-up with metal hooks" data-sole="Deep-lug winter sole"
+            data-use="Winter trails and longer outdoor outings"
+            data-about="A rugged charcoal high-top with matte nubuck, metal lace hooks and a deep-lug sole. The design pairs a more substantial tread with adjustable warmth for time spent outdoors."
+            data-review-one="“I’d pick the Summit Pro for a winter trail walk. The deep tread and lace hooks are the first details I’d look at.”"
+            data-review-one-author="Winter trail walker"
+            data-review-two="“When I’m outside for a while, I’d want to adjust the heat with gloves on and check both batteries before I head out.”"
+            data-review-two-author="Outdoor worker">
             <img src="./summit.webp" width="768" height="512" loading="lazy" alt="Charcoal winter hiking boot concept with a deep-lug sole">
             <div class="card-copy"><p class="eyebrow">Trail</p><h3>Summit Pro</h3><p>A rugged high-top with a deep-lug sole and brushed-metal lace hooks.</p><fieldset class="lineup-colours" hidden><legend>Colour: <span></span></legend><div class="lineup-colour-grid"></div></fieldset><button type="button" class="text-link" data-preview hidden>Buy options <span aria-hidden="true">↗</span></button></div>
           </article>
@@ -442,18 +481,11 @@
         <p class="eyebrow">Boot concept</p>
         <h2 id="preview-title"></h2>
         <p id="preview-description"></p>
-        <details class="boot-specs">
-          <summary>Concept specifications</summary>
-          <dl>
-            <div><dt>Pictured colour</dt><dd data-spec="colour"></dd></div>
-            <div><dt>Upper</dt><dd data-spec="upper"></dd></div>
-            <div><dt>Closure</dt><dd data-spec="closure"></dd></div>
-            <div><dt>Outsole</dt><dd data-spec="sole"></dd></div>
-            <div><dt>Heating</dt><dd>Adjustable forefoot warmth</dd></div>
-            <div><dt>Controls</dt><dd>On-boot button and Bluetooth app concept</dd></div>
-            <div><dt>Battery</dt><dd>Removable for wired charging</dd></div>
-          </dl>
-        </details>
+        <section class="product-about" aria-labelledby="product-about-title">
+          <h3 id="product-about-title">About this boot</h3>
+          <p data-spec="about"></p>
+          <p class="product-best-for"><strong>Designed for</strong> <span data-spec="use"></span></p>
+        </section>
         <form id="buy-options" aria-describedby="shop-demo-note">
           <div class="buy-fields">
             <label>Sample size
@@ -492,6 +524,40 @@
           <p id="buy-feedback" role="status"></p>
           <button type="button" class="text-link" id="view-cart" hidden>View Cart <span aria-hidden="true">↗</span></button>
         </form>
+        <div class="product-details">
+        <details class="boot-specs">
+          <summary>Boot specifications</summary>
+          <dl>
+            <div><dt>Pictured colour</dt><dd data-spec="colour"></dd></div>
+            <div><dt>Upper</dt><dd data-spec="upper"></dd></div>
+            <div><dt>Closure</dt><dd data-spec="closure"></dd></div>
+            <div><dt>Outsole</dt><dd data-spec="sole"></dd></div>
+            <div><dt>Heating</dt><dd>Adjustable forefoot warmth</dd></div>
+            <div><dt>Controls</dt><dd>On-boot button and Bluetooth app concept</dd></div>
+            <div><dt>Battery</dt><dd>Removable pack with USB-C charging proposed</dd></div>
+          </dl>
+        </details>
+        <details class="product-disclosure">
+          <summary>Heating, charging and schematic</summary>
+          <p>These features are proposed for the heated boot concept. Performance and durability still need prototype testing.</p>
+          <img class="product-schematic" src="./boot-schematic.webp?v=afe3868" width="1376" height="768" loading="lazy" alt="Heated boot cutaway and charging dock with component labels">
+          <dl class="product-feature-list">
+            <div><dt>Adjustable forefoot heat</dt><dd>A carbon heating pad warms the toe area. The concept pairs an on-boot button with independent heat settings for each boot in the app.</dd></div>
+            <div><dt>Removable battery and USB-C</dt><dd>The schematic proposes a 22.2 Wh removable battery with USB-C Power Delivery charging and a battery indicator in the app.</dd></div>
+            <div><dt>Magnetic dock and drip tray</dt><dd>The proposed Qi2 receiver coil aligns with the dual charging dock. The tray catches melted snow while both boots sit on the dock.</dd></div>
+            <div><dt>Moisture and motion sensing</dt><dd>The electronics concept combines BLE 5.3, motion and humidity sensors, plus a small 5 V blower and breathable vent to move humid air.</dd></div>
+            <div><dt>Energy from walking</dt><dd>A proposed heel mechanism would recover a small amount of energy with each step. Its contribution to battery life is still to be measured.</dd></div>
+          </dl>
+        </details>
+        <details class="product-disclosure">
+          <summary>Example reviews</summary>
+          <p>Illustrative comments based on how people might use this boot.</p>
+          <div class="product-review-list">
+            <figure><blockquote data-spec="reviewOne"></blockquote><figcaption data-spec="reviewOneAuthor"></figcaption></figure>
+            <figure><blockquote data-spec="reviewTwo"></blockquote><figcaption data-spec="reviewTwoAuthor"></figcaption></figure>
+          </div>
+        </details>
+        </div>
       </div>
     </div>
   </dialog>
