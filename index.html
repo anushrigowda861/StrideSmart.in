@@ -312,6 +312,26 @@
       .lineup-preview .lineup-reveal-art { height: min(45dvh, 23rem); }
       .christmas-offer { grid-row: 1; justify-self: center; text-align: center; margin-bottom: 0; }
     }
+    .commute-problem { background: var(--ice); }
+    .commute-problem h2 { max-width: 21ch; }
+    .commute-problem-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .commute-problem-story {
+      margin-top: 1.4rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-left: 4px solid #a5542d;
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    .commute-problem-story h3 { margin: 0 0 .7rem; font-size: clamp(1.25rem, 2vw, 1.55rem); }
+    .commute-problem-story p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .commute-problem-story p + p { margin-top: .8rem; }
   </style>
 </head>
 <body id="top">
@@ -335,6 +355,20 @@
         <h1 id="hero-title">Walk warm.<br>Walk smart.</h1>
         <p class="hero-description">Adjustable warmth for the coldest part of your commute. Explore the StrideSmart boot and app concept for Canadian winters.</p>
         <div class="actions"><a class="button primary" href="#collection" data-lineup-preview aria-haspopup="dialog">See the lineup <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="section commute-problem" id="problem" aria-labelledby="problem-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2 id="problem-title">Canadian winters are hard on feet, and the fixes add weight.</h2>
+          <div class="commute-problem-story">
+            <h3>Meet Sarah</h3>
+            <p>Sarah takes the bus to work. On cold mornings, her toes are cold by the time the bus arrives. Thick socks make her boots feel tight, and heavier boots weigh her down on the walk.</p>
+            <p>Once she gets to the office, those same layers feel too warm. She wants to turn the heat up at the bus stop and down when she gets indoors.</p>
+          </div>
+        </div>
+        <img class="commute-problem-photo" src="./sarah-bus-stop.webp" width="1000" height="667" loading="lazy" alt="Sarah standing at a snowy bus stop in a winter coat and boots">
       </div>
     </section>
     <section class="section lineup" id="collection" aria-labelledby="collection-title">
