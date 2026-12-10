@@ -167,6 +167,15 @@
     .feature-schematic { margin-top: clamp(2rem, 5vw, 4rem); }
     .feature-schematic h3 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin-bottom: 1rem; }
     .feature-schematic img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .schematic-art { position: relative; isolation: isolate; }
+    .schematic-boot-colour {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
     .feature-schematic ol {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -477,7 +486,36 @@
         </ul>
         <section class="feature-schematic" aria-labelledby="feature-schematic-title">
           <h3 id="feature-schematic-title">Inside the heated boot and charging dock</h3>
-          <img src="./boot-schematic-cutaway.webp" width="1077" height="568" alt="Side cutaway of the heated boot and rear view of the charging dock, with labels for the battery, fan, sensors, magnetic charging coil, heel energy harvester, forefoot heater and drip tray." loading="lazy">
+          <div class="schematic-art">
+            <img src="./boot-schematic-cutaway.webp" width="1077" height="568" alt="Side cutaway of the brown heated boot and rear view of the charging dock, with labels for the battery, fan, sensors, magnetic charging coil, heel energy harvester, forefoot heater and drip tray." loading="lazy">
+            <svg class="schematic-boot-colour" viewBox="0 0 1077 568" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="schematic-leather" x2="0.3" y2="1">
+                  <stop stop-color="#cc9c74" />
+                  <stop offset="1" stop-color="#9d643f" />
+                </linearGradient>
+              </defs>
+              <!-- The two leather fills follow the boot uppers and leave the hardware visible. -->
+              <g fill="url(#schematic-leather)" fill-rule="evenodd" opacity=".76">
+                <path d="M124 109 C157 100 177 87 215 86 L244 86 C251 74 273 66 297 62 Q304 65 304 83
+                  L307 139 L306 178 L312 219 L307 244 Q323 267 338 285 Q357 306 384 317
+                  C402 329 426 334 451 334 L481 336 Q506 336 519 360 L525 373
+                  Q507 382 498 390 Q453 402 395 404 L356 403 Q327 380 291 375 L235 360
+                  L239 381 L145 385 Q130 383 121 365 L122 335 L132 273 L133 251
+                  Q143 232 137 209 Q130 188 129 165 Z
+                  M138 127 L199 111 Q203 115 217 207 L155 222 Z
+                  M208 130 L238 129 L242 162 L211 166 Z
+                  M161 233 Q186 230 210 238 L212 269 L161 270 Z
+                  M145 275 L217 276 L216 355 Q215 363 205 364 L149 359 Q141 355 141 347 Z" />
+                <path d="M766 103 Q768 91 778 85 Q774 72 802 62 Q837 54 868 65 Q889 72 889 86
+                  Q899 91 901 106 L902 307 L902 394 Q880 369 838 369 Q801 369 766 386
+                  L767 302 Q779 285 781 251 Q781 215 768 181 Z
+                  M789 82 Q795 67 833 65 Q869 67 879 78 Q879 97 835 100 Q795 98 789 82 Z
+                  M804 243 Q832 240 860 244 Q868 246 868 256 L868 334 Q867 347 857 348 L807 346
+                  Q798 343 798 333 L797 255 Q798 246 804 243 Z" />
+              </g>
+            </svg>
+          </div>
           <ol>
             <li><strong>Removable battery</strong> A cuff-mounted battery with USB-C charging.</li>
             <li><strong>Micro-blower and vent</strong> Designed to move humid air out of the boot.</li>
