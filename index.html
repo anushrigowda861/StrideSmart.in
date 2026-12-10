@@ -167,7 +167,14 @@
     .feature-schematic { margin-top: clamp(2rem, 5vw, 4rem); }
     .feature-schematic h3 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin-bottom: 1rem; }
     .feature-schematic img { width: 100%; height: auto; display: block; border-radius: 12px; }
-    .schematic-art { position: relative; isolation: isolate; }
+    .schematic-art {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #c69973;
+    }
+    .schematic-art img { mix-blend-mode: multiply; }
     .schematic-boot-colour {
       position: absolute;
       inset: 0;
